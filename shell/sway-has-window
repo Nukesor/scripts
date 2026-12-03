@@ -11,6 +11,7 @@ swaymsg -t get_tree | jq -e --arg t "$TARGET" '
   | select(.window_properties?)
   | select(
     (.name // "") | test($t; "i") or
-    (.class // "") | test($t; "i")
+    (.class // "") | test($t; "i") or
+    (.app_id // "") | test($t; "i")
   )
 ' >/dev/null
